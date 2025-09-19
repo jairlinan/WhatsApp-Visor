@@ -1,0 +1,1302 @@
+/* --- Definición de Colores con Variables CSS (WhatsApp Exact) --- */
+:root {
+    --bg-color: #f0f2f5; /* Fondo general de WhatsApp Web */
+    --app-bg-color: #e5ddd5; /* Fondo del área de chat */
+    --sidebar-bg-color: #ffffff; /* Fondo de la barra lateral */
+    --header-bg-color: #f0f2f5; /* Cabeceras de WhatsApp Web */
+    --bubble-received-bg: #ffffff; /* Burbujas recibidas */
+    --bubble-sent-bg: #c5eab3; /* Burbujas enviadas (tono más fuerte) */
+    --bubble-system-bg: #fff3cd; /* Burbujas de sistema */
+    --text-primary-color: #303030; /* Texto principal */
+    --text-secondary-color: #667781; /* Texto secundario */
+    --text-muted: #8696a0; /* Texto muted */
+    --border-color: #e9edef; /* Bordes */
+    --hover-bg-color: #f5f6f6; /* Hover */
+    --active-bg-color: #e9edef; /* Activo */
+    --whatsapp-green: #25d366; /* Verde WhatsApp */
+    --whatsapp-green-dark: #128c7e; /* Verde oscuro WhatsApp */
+    --modal-overlay-bg: rgba(11, 20, 26, 0.95); /* Overlay de modal oscuro, estilo WhatsApp */
+    --link-color: #34b7f1; /* Azul de enlaces */
+    --input-bg: #ffffff; /* Fondo de inputs */
+    --chat-list-border: #e9edef; /* Bordes de lista de chats */
+
+    /* Colores para iconos del gestor de multimedia */
+    --icon-images-bg: #00a884; /* Verde azulado de WhatsApp */
+    --icon-videos-bg: #e84a6b; /* Rosa/Rojo suave */
+    --icon-documents-bg: #7f66ff; /* Púrpura suave */
+    --icon-music-bg: #ff8c00; /* Naranja oscuro */
+    --icon-links-bg: #0078d4; /* Azul estándar */
+    --icon-general-bg: #667781; /* Gris secundario */
+}
+
+
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    height: 100vh;
+    background-color: var(--bg-color);
+    overflow: hidden; /* Evita el scroll en el body */
+    color: var(--text-primary-color);
+}
+
+.container {
+    background: var(--sidebar-bg-color);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 320px;
+    text-align: center;
+    /* Centrado para la vista de auth */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* --- Estilos para el Logo en el Login --- */
+
+.login-logo {
+  display: block;
+  width: 120px; /* Aumentado ligeramente el tamaño del logo */
+  height: 120px; /* Aumentado ligeramente el tamaño del logo */
+  margin: 0 auto 10px; /* Reducido el margen inferior para acercarlo a "Iniciar Sesión" */
+  border-radius: 50%; /* Hace la imagen completamente circular */
+  overflow: hidden; /* Recorta cualquier parte de la imagen que se extienda fuera del círculo */
+  object-fit: cover; /* Asegura que la imagen cubra el área circular sin distorsionarse */
+  
+  /* Aplicación de la animación */
+  animation: fadeIn 0.8s ease-in-out forwards;
+  background-color: white; /* Añadido para probar el fondo blanco */
+  
+  /* Aplicación de la animación */
+  animation: fadeIn 0.8s ease-in-out forwards;
+  opacity: 0; /* El logo empieza invisible */
+}
+
+/* Opcional: Animar también el formulario para una entrada más suave y cohesiva */
+#login-view h1,
+#login-view #login-form,
+#login-view .toggle-link {
+  animation: fadeIn 0.8s ease-in-out 0.2s forwards; /* El 0.2s es un retraso para que aparezca después del logo */
+  opacity: 0; /* El formulario también empieza invisible */
+}
+
+/* Definición de la animación de entrada (fade in) */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-15px); /* Un sutil efecto de deslizamiento hacia abajo */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-group {
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary-color);
+}
+
+input {
+    width: 100%;
+    padding: 0.5rem;
+    box-sizing: border-box;
+    background-color: var(--bg-color);
+    color: var(--text-primary-color);
+    border: 1px solid var(--border-color);
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: -0.5rem; /* Ajustar espacio */
+    margin-bottom: 1rem;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
+.checkbox-group label {
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--text-secondary-color);
+}
+
+button {
+    width: 100%;
+    padding: 0.75rem;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#message-area {
+    margin-top: 1rem;
+    color: red;
+}
+
+.toggle-link {
+    margin-top: 1.5rem;
+    font-size: 0.9em;
+}
+
+.toggle-link a {
+    color: var(--link-color);
+    text-decoration: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.app-layout {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+#sidebar {
+    width: 30%;
+    max-width: 400px;
+    min-width: 280px;
+    background-color: var(--sidebar-bg-color);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-header-left {
+    display: flex;
+    align-items: center;
+}
+
+.sidebar-header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sidebar-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+
+
+#import-chat-button {
+    width: auto; /* Ancho automático */
+    height: auto; /* Altura automática */
+    border-radius: 6px; /* Reducido para un aspecto más sutil */
+    font-size: 1.6rem; /* Reducido para disminuir el tamaño general */
+    /*font-weight: bold;*/
+    line-height: 1;
+    padding: 5px 6px; /* Reducido para un botón más compacto */
+    background-color: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+}
+
+.icon-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 5px;
+    color: var(--text-secondary-color);
+}
+
+#import-status {
+    padding: 0.5rem 1rem;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+#chat-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+#chat-list li {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--chat-list-border);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.1s ease;
+}
+
+#chat-list li:hover {
+    background-color: var(--hover-bg-color);
+}
+
+#chat-list li.active {
+    background-color: var(--active-bg-color);
+}
+
+.chat-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--whatsapp-green);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.chat-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.chat-name {
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--text-primary-color);
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chat-preview {
+    font-size: 14px;
+    color: var(--text-secondary-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 2px;
+}
+
+.chat-time {
+    font-size: 12px;
+    color: var(--text-muted);
+    align-self: flex-start;
+}
+
+#chat-view {
+    flex-grow: 1;
+    background-color: var(--app-bg-color);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+#chat-view-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background-color: var(--header-bg-color);
+    border-bottom: 1px solid var(--border-color);
+    font-weight: bold;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#date-filter-input {
+    padding: 0.3rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    font-size: 0.9em;
+}
+
+#clear-date-filter {
+    background: var(--hover-bg-color);
+    color: var(--text-primary-color);
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-size: 1.2rem;
+    line-height: 1;
+    padding: 0;
+    cursor: pointer;
+    display: none; /* Oculto por defecto */
+}
+
+#export-chat-button {
+    background-color: #28a745; /* Un verde para exportar */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+    font-size: 0.9em;
+    width: fit-content; /* Asegurar que el botón no se estire */
+    white-space: nowrap; /* Evitar que el texto se divida en dos líneas */
+}
+
+#export-chat-button:hover {
+    background-color: #218838;
+}
+
+#chat-name-header {
+    flex-grow: 1;
+}
+
+#chat-search-container {
+    width: 300px; /* Doble del tamaño original para más prominencia */
+    margin-right: 15px; /* Añadir espacio a la derecha */
+}
+
+#message-search-input {
+    width: 100%;
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    font-size: 0.7em;
+}
+
+#chat-search-input {
+    width: 100%;
+    padding: 0.5rem 0.8rem;
+    border-radius: 8px;
+    border: none;
+    background-color: var(--bg-color);
+    font-size: 0.9em;
+}
+
+#messages-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.welcome-message {
+    margin: auto;
+    padding: 1rem 2rem;
+    background-color: var(--bubble-system-bg);
+    border-radius: 8px;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+}
+
+.message-bubble {
+    max-width: 65%;
+    padding: 8px 12px;
+    border-radius: 18px;
+    margin-bottom: 4px;
+    background-color: var(--bubble-received-bg); /* Mensajes recibidos */
+    align-self: flex-start; /* Alinea a la izquierda por defecto */
+    position: relative;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    word-wrap: break-word;
+    font-size: 14.2px;
+    line-height: 19px;
+}
+
+.message-bubble.sent {
+    background-color: var(--bubble-sent-bg); /* Mensajes enviados */
+    align-self: flex-end; /* Alinea a la derecha */
+}
+
+/* WhatsApp-style message tails */
+.message-bubble::before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border: 6px solid transparent;
+    top: 0;
+}
+
+.message-bubble:not(.sent)::before {
+    left: -6px;
+    border-right-color: var(--bubble-received-bg);
+    border-left: 0;
+}
+
+.message-bubble.sent::before {
+    right: -6px;
+    border-left-color: var(--bubble-sent-bg);
+    border-right: 0;
+}
+
+.message-bubble .sender-name {
+    font-weight: bold;
+    font-size: 0.85em;
+    color: var(--text-secondary-color);
+    margin-bottom: 0.25rem;
+}
+
+.message-bubble .message-text {
+    white-space: pre-wrap; /* Respeta los saltos de línea */
+    word-wrap: break-word;
+}
+
+.message-bubble .message-time {
+    font-size: 0.75em;
+    color: var(--text-secondary-color);
+    text-align: right;
+    margin-top: 0.25rem;
+}
+
+.message-bubble .media-content img {
+    max-width: 100%;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.message-bubble .media-thumbnail {
+    max-width: 150px; /* Tamaño de miniatura */
+    height: auto;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    border-radius: 6px; /* Añadido para consistencia */
+}
+
+.image-preview {
+    position: fixed; /* Usar fixed para posicionamiento relativo al viewport */
+    max-width: 400px;
+    max-height: 400px;
+    z-index: 1000;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    border: 2px solid var(--whatsapp-green); /* Borde para destacar */
+    pointer-events: none; /* Para que no interfiera con eventos del ratón */
+    object-fit: contain; /* Asegura que la imagen se ajuste sin recortarse */
+    background-color: var(--sidebar-bg-color); /* Fondo para imágenes transparentes */
+}
+
+.message-bubble .media-video {
+    max-width: 300px;
+    max-height: 200px;
+    border-radius: 6px;
+    background-color: black; /* Fondo para el reproductor */
+}
+
+.message-bubble .media-content audio {
+    width: 100%;
+    min-width: 250px;
+    max-width: 300px; /* Limitar ancho para audio */
+    height: 40px; /* Reducir la altura para un aspecto más compacto */
+    border-radius: 20px; /* Estilo más moderno para audio */
+    background-color: var(--bubble-received-bg); /* Fondo para el reproductor de audio */
+}
+
+.message-bubble.sent .media-content audio {
+    background-color: var(--bubble-sent-bg); /* Fondo para el reproductor de audio enviado */
+}
+
+
+.video-preview-container {
+    position: relative;
+    width: fit-content; /* Ajustar al contenido */
+    height: fit-content;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.video-preview-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-preview-container .hidden {
+    display: none !important;
+}
+
+.message-bubble .media-content audio {
+    width: 100%;
+    min-width: 250px;
+}
+
+.message-bubble .document-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    cursor: pointer;
+    background-color: var(--input-bg);
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+.message-bubble .audio-content {
+    background-color: var(--bubble-sent-bg);
+    color: var(--text-primary-color);
+}
+
+.message-bubble.system {
+    align-self: center;
+    background-color: var(--bubble-system-bg);
+    font-style: italic;
+    font-size: 0.85em;
+    padding: 0.4rem 0.8rem;
+    margin: 0.5rem 0;
+}
+
+#chat-list li.active {
+    background-color: var(--active-bg-color);
+}
+
+/* --- Estilos del Modal de Ajustes --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--modal-overlay-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal {
+    background-color: rgba(255, 255, 255, 0.85); /* Fondo blanco semitransparente */
+    backdrop-filter: blur(15px); /* Efecto "vidrio esmerilado" */
+    -webkit-backdrop-filter: blur(15px); /* Soporte para Safari */
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2); /* Sombra más sutil para el efecto cristal */
+    width: 90%;
+    max-width: 500px;
+    z-index: 1001;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    gap: 1rem;
+}
+
+.modal-header h2 {
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-grow: 1;
+}
+
+.close-button {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--text-secondary-color);
+    line-height: 1;
+}
+
+.modal-body h3 {
+    margin-top: 0;
+}
+
+
+
+.modal-footer {
+    text-align: right;
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    padding-top: 1rem;
+}
+
+/* Toast Notifications */
+#toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.toast {
+  background-color: #2c2c2c;
+  color: #ffffff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin-top: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  transform: translateX(100%);
+  animation: slideIn 0.5s forwards, fadeOut 0.5s 4.5s forwards;
+  font-size: 0.9em;
+}
+
+/* Tipos de Toast */
+.toast.success {
+  background-color: var(--whatsapp-green);
+}
+
+.toast.error {
+  background-color: #dc3545; /* Rojo para errores */
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+/* YouTube Preview Styles */
+.youtube-preview {
+  position: relative;
+  display: inline-block;
+  margin: 8px 0;
+  cursor: pointer;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease;
+}
+
+.youtube-preview:hover {
+  transform: scale(1.02);
+}
+
+.youtube-thumbnail {
+  display: block;
+  width: 200px;
+  height: 112px;
+  object-fit: cover;
+}
+
+.youtube-play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(0, 0, 0, 0.7);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.youtube-play-button:hover {
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+/* YouTube Modal Styles */
+.youtube-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.youtube-modal {
+  background-color: var(--sidebar-bg-color);
+  border-radius: 12px;
+  width: 90%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.youtube-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--header-bg-color);
+}
+
+.youtube-modal-header span {
+  font-weight: 500;
+  color: var(--text-primary-color);
+}
+
+.youtube-modal-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--text-secondary-color);
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.youtube-modal-close:hover {
+  background-color: var(--hover-bg-color);
+}
+
+.youtube-modal-body {
+  padding: 0;
+}
+
+.youtube-player-container {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  background-color: #000;
+}
+
+.youtube-player-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Context Menu */
+.context-menu {
+  background-color: var(--sidebar-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 200px;
+  overflow: hidden;
+}
+
+.context-menu-item {
+  padding: 12px 16px;
+  cursor: pointer;
+  color: var(--text-primary-color);
+  transition: background-color 0.1s ease;
+}
+
+.context-menu-item:hover {
+  background-color: var(--hover-bg-color);
+}
+
+.context-menu-item.delete-chat {
+  color: #dc3545; /* Red for delete action */
+}
+
+.context-menu-item.delete-chat:hover {
+  background-color: rgba(220, 53, 69, 0.1);
+}
+
+/* Loading States */
+.loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-color);
+  border-radius: 50%;
+  border-top-color: var(--whatsapp-green);
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.dark-mode .loading-overlay {
+  background-color: rgba(18, 24, 26, 0.8);
+}
+
+.loading-text {
+  margin-left: 8px;
+  color: var(--text-secondary-color);
+  font-size: 14px;
+}
+
+/* Date Separator */
+.date-separator {
+  align-self: center;
+  background-color: var(--bubble-system-bg);
+  color: var(--text-secondary-color);
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.8em;
+  font-weight: 500;
+  margin: 10px 0;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+}
+
+/* Estilos para el nuevo encabezado del mensaje */
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.message-header .sender-name {
+    margin-bottom: 0; /* Sobrescribir margen previo */
+}
+
+.message-header .message-time {
+    margin-top: 0; /* Sobrescribir margen previo */
+}
+
+/* Estilos para el nuevo grupo de filtro de fecha */
+.date-filter-group {
+    display: flex;
+    align-items: center;
+}
+
+/* Estilos para el botón de importación por lotes */
+#import-chats-batch-button {
+    background-color: #007bff; /* Un color azul para diferenciar */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 1em;
+    margin-left: 5px; /* Espacio entre botones */
+}
+
+#import-chats-batch-button:hover {
+    background-color: #0056b3;
+}
+
+/* Estilos para el botón del explorador de archivos (icono) */
+#open-file-browser-button {
+    background-color: transparent;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 1.5em; /* Increased size */
+    margin-left: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: var(--text-secondary-color); /* Use a standard icon color */
+}
+
+#open-file-browser-button:hover {
+    background-color: var(--whatsapp-green-dark);
+}
+
+/* Estilos para el área de progreso de importación por lotes */
+#batch-import-progress-area {
+    background-color: #2e2e2e;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    color: #e0e0e0;
+}
+
+#batch-import-progress-area h3 {
+    color: #007bff;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+#batch-import-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 200px; /* Limitar altura para scroll */
+    overflow-y: auto;
+    border: 1px solid #444;
+    border-radius: 4px;
+    background-color: #3a3a3a;
+}
+
+.import-progress-item {
+    padding: 8px 10px;
+    border-bottom: 1px solid #444;
+    font-size: 0.9em;
+    color: #c0c0c0;
+}
+
+.import-progress-item:last-child {
+    border-bottom: none;
+}
+
+/* Estilos para el resumen de importaciones fallidas */
+#batch-import-summary {
+    background-color: #4a2a2a; /* Un color rojizo para errores */
+    border: 1px solid #dc3545;
+    border-radius: 4px;
+    padding: 10px;
+    margin-top: 10px;
+    color: #ffdddd;
+    font-size: 0.9em;
+}
+
+#batch-import-summary h4 {
+    color: #dc3545;
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+#batch-import-summary ul {
+    list-style: inside;
+    padding-left: 15px;
+    margin: 0;
+}
+
+#batch-import-summary li {
+    margin-bottom: 3px;
+}
+
+/* Clase para ocultar elementos */
+.hidden {
+    display: none !important;
+}
+
+/* Estilos para el Modal del Explorador de Archivos */
+#file-browser-modal .modal {
+    width: 95%; /* Ocupa el 95% del ancho de la pantalla */
+    max-width: 1400px; /* Ancho máximo para pantallas grandes */
+    height: 90%; /* Ocupa el 90% de la altura de la pantalla */
+    max-height: 90vh; /* Altura máxima */
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(240, 242, 245, 0.85); /* Fondo semitransparente consistente con el efecto cristal */
+}
+
+/* Estilos específicos para la cabecera del modal de archivos */
+.file-browser-modal-content .modal-header {
+    background-color: var(--header-bg-color);
+    padding: 10px 16px;
+    margin-bottom: 0;
+}
+
+.file-browser-modal-content .modal-header h2 {
+    font-size: 1.1rem;
+    color: var(--text-secondary-color);
+    flex-grow: 0; /* No dejar que el título ocupe todo el espacio */
+}
+
+.file-browser-modal-content .modal-body {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: row; /* Changed to row */
+    padding: 15px;
+    gap: 15px; /* Add some space between nav and content */
+    overflow: hidden; /* Prevent parent from scrolling */
+}
+
+.file-browser-controls {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+.file-type-nav {
+    display: flex;
+    flex-direction: column; /* Changed to column */
+    gap: 20px; /* Espacio entre iconos */
+    border-right: 1px solid var(--border-color); /* Add a separator */
+    padding-right: 15px; /* Space for the separator */
+}
+
+
+
+.file-type-btn {
+    background-color: var(--header-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 50%; /* Hacer el botón circular */
+    width: 40px; /* Ancho fijo */
+    height: 40px; /* Alto fijo */
+    cursor: pointer;
+    font-size: 1.2em; /* Tamaño del emoji/icono */
+    color: var(--text-primary-color);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0; /* Quitar padding para centrar contenido */
+    gap: 0;
+}
+
+.file-type-btn:hover {
+    background-color: var(--hover-bg-color);
+    transform: translateY(-2px);
+}
+
+.file-type-btn.active {
+    box-shadow: 0 0 0 3px var(--sidebar-bg-color), 0 0 0 6px var(--whatsapp-green);
+}
+
+.file-type-btn[data-category="images"] {
+    background-color: var(--icon-images-bg);
+    border-color: var(--icon-images-bg);
+    color: white;
+}
+
+.file-type-btn[data-category="videos"] {
+    background-color: var(--icon-videos-bg);
+    border-color: var(--icon-videos-bg);
+    color: white;
+}
+
+.file-type-btn[data-category="documents"] {
+    background-color: var(--icon-documents-bg);
+    border-color: var(--icon-documents-bg);
+    color: white;
+}
+
+.file-type-btn[data-category="music"] {
+    background-color: var(--icon-music-bg);
+    border-color: var(--icon-music-bg);
+    color: white;
+}
+
+.file-type-btn[data-category="links"] {
+    background-color: var(--icon-links-bg);
+    border-color: var(--icon-links-bg);
+    color: white;
+}
+
+.file-type-btn[data-category="general"] {
+    background-color: var(--icon-general-bg);
+    border-color: var(--icon-general-bg);
+    color: white;
+    display: none; /* Ocultar el botón de categoría General */
+}
+
+.search-and-close-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.file-search-bar {
+    margin: 0;
+    flex-grow: 1; /* Permitir que la barra de búsqueda crezca y ocupe el espacio disponible */
+}
+
+#file-search-input {
+    width: 100%;
+    max-width: 100%; /* Eliminar la restricción de ancho máximo */
+    padding: 12px; /* Aumentar el padding para más altura y comodidad */
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--input-bg);
+    color: var(--text-primary-color);
+    font-size: 1em; /* Aumentar el tamaño de la fuente para mejor legibilidad */
+}
+
+.file-list-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--sidebar-bg-color); /* Fondo blanco para el contenido, creando contraste */
+    padding: 10px;
+}
+
+/* Grid view for images/videos */
+.file-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+    padding: 5px;
+}
+
+.file-grid-item {
+    background-color: var(--sidebar-bg-color);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    text-align: center;
+    padding-bottom: 5px;
+}
+
+.file-grid-item:hover {
+    transform: translateY(-3px);
+}
+
+.file-grid-item img, .file-grid-item video {
+    width: 100%;
+    height: 100px; /* Fixed height for thumbnails */
+    object-fit: cover;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.file-grid-item .file-name {
+    font-size: 0.8em;
+    color: var(--text-primary-color);
+    margin-top: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 5px;
+}
+
+/* List view for documents, music, general, links */
+.file-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.file-list-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.file-list-item:hover {
+    background-color: var(--hover-bg-color);
+}
+
+.file-list-item:last-child {
+    border-bottom: none;
+}
+
+.file-list-item .file-icon {
+    font-size: 1.5em;
+    margin-right: 10px;
+    color: var(--text-secondary-color);
+}
+
+.file-list-item .file-details {
+    flex-grow: 1;
+}
+
+.file-list-item .file-name-list {
+    font-weight: bold;
+    color: var(--text-primary-color);
+}
+
+.file-list-item .file-info {
+    font-size: 0.8em;
+    color: var(--text-muted);
+}
+
+.file-list-item .file-link-url {
+    font-size: 0.8em;
+    color: var(--link-color);
+    word-break: break-all; /* Break long URLs */
+}
+
+/* --- Estilos para el Visor de PDF --- */
+.pdf-viewer-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+}
+
+.pdf-viewer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background-color: var(--header-bg-color);
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+#pdf-page-info {
+    font-size: 0.9em;
+    color: var(--text-secondary-color);
+}
+
+.pdf-nav {
+    display: flex;
+    gap: 8px;
+}
+
+.pdf-viewer-content {
+    flex-grow: 1;
+    overflow-y: auto;
+    background-color: #525659; /* Fondo oscuro para contraste */
+    text-align: center; /* Centrar el canvas */
+    padding: 20px;
+    position: relative; /* Para el spinner de carga */
+}
+
+.pdf-page-canvas {
+    max-width: 100%;
+    height: auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* --- Estilos para el resaltado de búsqueda --- */
+mark {
+  background-color: #fff2a8; /* Un amarillo agradable para resaltar */
+  color: inherit; /* Mantiene el color de texto original */
+  padding: 0 2px;
+  border-radius: 3px;
+}

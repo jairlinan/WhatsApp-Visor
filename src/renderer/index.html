@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Visor de WhatsApp</title>
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline';" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Contenedor de Autenticación -->
+    <div id="auth-container" class="container">
+        <div id="login-view">
+            <!-- Logo de la Aplicación -->
+            <img src="../../build/logo.png" alt="WhatsApp Logo" class="login-logo">
+            <h1>Iniciar Sesión</h1>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Usuario:</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Contraseña:</label>
+                    <input type="password" id="login-password" required>
+                </div>
+ 
+                <button type="submit">Iniciar Sesión</button>
+            </form>
+            <p class="toggle-link">¿No tienes cuenta? <a href="#" id="show-register">Regístrate</a></p>
+        </div>
+
+        <div id="register-view" class="hidden">
+            <h1>Registro de Usuario</h1>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-name">Nombre:</label>
+                    <input type="text" id="register-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-lastname">Apellido:</label>
+                    <input type="text" id="register-lastname" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-username">Usuario:</label>
+                    <input type="text" id="register-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Contraseña:</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <button type="submit">Registrar</button>
+            </form>
+            <p class="toggle-link">¿Ya tienes cuenta? <a href="#" id="show-login">Inicia Sesión</a></p>
+        </div>
+        <div id="message-area"></div>
+    </div>
+
+    <!-- Contenedor Principal de la Aplicación (inicialmente oculto) -->
+    <div id="main-app" class="app-layout hidden">
+        <!-- Barra Lateral -->
+        <aside id="sidebar">
+            <div class="sidebar-header">
+            <div class="sidebar-header-left">
+                <h2>Chats</h2>
+            </div>
+            <div class="sidebar-header-right">
+                
+                <button id="import-chat-button" title="Importar nuevo chat">+</button>
+                <button id="import-chats-batch-button" title="Importar múltiples chats">++</button>
+            </div>
+        </div>
+            <div class="search-wrapper">
+                <input type="search" id="chat-search-input" placeholder="Buscar o empezar un chat...">
+            </div>
+            <div id="import-status"></div>
+            <div id="batch-import-progress-area" class="hidden">
+                <h3>Progreso de Importación por Lotes</h3>
+                <ul id="batch-import-list">
+                    <!-- Los elementos de progreso se insertarán aquí dinámicamente -->
+                </ul>
+                <div id="batch-import-summary" class="hidden"></div>
+            </div>
+            <ul id="chat-list">
+                <!-- Los chats se insertarán aquí dinámicamente -->
+            </ul>
+        </aside>
+
+        <!-- Vista de la Conversación -->
+        <main id="chat-view">
+            <div id="chat-view-header" class="hidden">
+                <span id="chat-name-header"></span>
+                <div class="header-controls">
+                    <div id="chat-search-container">
+                        <input type="search" id="message-search-input" placeholder="Buscar en esta conversación...">
+                    </div>
+                    <div class="date-filter-group">
+                        <input type="date" id="date-filter-input" title="Filtrar por fecha">
+                        <button id="clear-date-filter" title="Limpiar filtro">×</button>
+                    </div>
+                    <button id="open-file-browser-button" title="Explorador de archivos">📁</button>
+                    <button id="export-chat-button" title="Exportar chat">Exportar</button>
+                </div>
+            </div>
+            <div id="messages-container">
+                <!-- Las burbujas de mensajes se insertarán aquí -->
+                <p class="welcome-message">Selecciona un chat para ver la conversación.</p>
+            </div>
+            <!-- Área de entrada de mensajes -->
+            <div id="message-input-area" style="display: none;">
+                <textarea id="message-input" placeholder="Escribe un mensaje aquí..."></textarea>
+                <button id="send-button">Enviar</button>
+            </div>
+        </main>
+    </div>
+
+    
+
+    <!-- Modal del Navegador de Archivos (inicialmente oculto) -->
+    <div id="file-browser-modal" class="modal-overlay hidden">
+        <div class="modal file-browser-modal-content">
+            <div class="modal-header">
+                <h2 id="file-browser-chat-name">Archivos en: [Nombre del Chat]</h2>
+                <div class="search-and-close-container">
+                    <div class="file-search-bar">
+                        <input type="search" id="file-search-input" placeholder="Buscar en archivos...">
+                    </div>
+                    <button id="close-file-browser-modal" class="close-button">&times;</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="file-browser-controls">
+                    <nav id="file-type-nav" class="file-type-nav">
+                        <button class="file-type-btn active" data-category="images" title="Imágenes">🖼️</button>
+                        <button class="file-type-btn" data-category="videos" title="Videos">🎬</button>
+                        <button class="file-type-btn" data-category="documents" title="Documentos">📄</button>
+                        <button class="file-type-btn" data-category="music" title="Música">🎵</button>
+                        <button class="file-type-btn" data-category="links" title="Enlaces">🔗</button>
+                        <button class="file-type-btn" data-category="general" title="General">📦</button>
+                    </nav>
+                </div>
+                <div id="file-list-container" class="file-list-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="renderer.js"></script>
+    <div id="toast-container"></div>
+</body>
+</html>

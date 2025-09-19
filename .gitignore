@@ -1,0 +1,12 @@
+# Dependencias
+/node_modules
+
+# Archivos de compilación y empaquetado
+/dist
+/build
+/WhatsApp-Visor
+
+# Archivos temporales y de sistema
+.vscode/
+*.log
+WhatsApp-Visor.rar

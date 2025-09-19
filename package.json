@@ -1,0 +1,57 @@
+{
+  "name": "appwhatsapp-viewer",
+  "version": "0.1.0",
+  "description": "Gestor de conversaciones y archivos de WhatsApp.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "npx electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "keywords": [
+    "Electron",
+    "WhatsApp",
+    "SQLite"
+  ],
+  "author": "JairLinan",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "argon2": "^0.40.3",
+    "extract-zip": "^2.0.1",
+    "ffmpeg-static": "^5.2.0",
+    "fluent-ffmpeg": "^2.1.3",
+    "keytar": "^7.9.0",
+    "nedb": "^1.8.0",
+    "sharp": "^0.34.3"
+  },
+  "build": {
+    "appId": "com.jairlinan.whatsapp-viewer",
+    "productName": "WhatsApp Visor",
+    "files": [
+      "src/main/**/*",
+      "src/renderer/**/*",
+      "package.json",
+      "build/logo.png",
+      "MANUAL_DE_USUARIO.md"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "build/icon.icns"
+    }
+  }
+}
